@@ -126,7 +126,7 @@ var BindingView = Backbone.Ribs.View.extend({
     initialize: function () {
         this.setElement('.bind');
 
-        this.model = window.bindModel = new Backbone.Ribs.Model({
+        this.model = new Backbone.Ribs.Model({
             visible: true,
             foo: 'foo',
             bar: 123,
@@ -145,4 +145,40 @@ var BindingView = Backbone.Ribs.View.extend({
 });
 
 var bindingView = new BindingView();
+```
+### addBinding
+Биндинги можно добавлять позже:
+```js
+bindingView.addBinding('.new-bind-text', 'text:model.foo');
+```
+### preventBindings
+Механизм применения биндингов запускается после метода `initialize`. Для предотвращения автоматического применения биндингов можно вызвать метод `preventBindings` в теле метода `initialize`.
+```js
+Backbone.Ribs.View.extend({
+    bindings: {
+        ...
+    },
+
+    initialize: function () {
+        this.preventBindings();
+    }
+});
+```
+### applyBindings
+Чтобы применить биндинги вручную, нужно вызвать метод `applyBindings`.
+```js
+Backbone.Ribs.View.extend({
+    bindings: {
+        ...
+    },
+
+    initialize: function () {
+        this.preventBindings();
+    },
+
+    render: function () {
+        this.setElement('.bind');
+        this.applyBindings();
+    }
+});
 ```
