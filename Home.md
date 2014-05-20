@@ -137,7 +137,7 @@ var BindingView = Backbone.Ribs.View.extend({
             template: '<div class="bind-template">fooBar</div>',
             disabled: true,
             enabled: true,
-            checked: [1, 2, 3],
+            checkedItems: [1, 2, 3],
             num1: 15,
             num2: 13
         });
