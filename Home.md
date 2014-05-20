@@ -109,7 +109,7 @@ var BindingView = Backbone.Ribs.View.extend({
         '.bind-value':'value:model.bar',
         '.bind-css':'css:{color:model.col,font-weight:model.weight}',
         '.bind-attr':'attr:{data-type:model.type}',
-        '.bind-classes':'classes:{bind-classes_active:model.active',
+        '.bind-classes':'classes:{bind-classes_active:model.active}',
         '.bind-html':'html:model.template',
         '.bind-disabled':'disabled:model.disabled',
         '.bind-enabled':'enabled:model.enabled',
