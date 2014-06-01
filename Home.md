@@ -1,1 +1,1 @@
-<https://github.com/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set>
+[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)
