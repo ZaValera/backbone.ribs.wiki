@@ -1,1 +1,1 @@
-[Home](/Home)
+**[Home](/ZaValera/backbone.ribs/wiki)**
