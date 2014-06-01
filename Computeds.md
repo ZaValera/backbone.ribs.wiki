@@ -1,4 +1,3 @@
-## Computeds
 Вычисляемые поля модели.
 ```js
 var CompModel = Backbone.Ribs.Model.extend({
