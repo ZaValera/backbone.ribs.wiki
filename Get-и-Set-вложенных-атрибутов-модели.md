@@ -1,3 +1,5 @@
+Ribs позволяет получать и изменять атрибуты модели на любой глубине.
+
 ```js
 var model = new Backbone.Ribs.Model({
     foo: {
@@ -25,7 +27,7 @@ model.get('foo!.bar'); //"dot"
 ```js
 model.set('foo.bar', 'ribs');
 ```
-`"change:foo.bar"` будет произведен триггер этого события на модели
+`"change:foo.bar"` будет произведен триггер этого события на модели.
 ```js
 model.get('foo.bar'); //"ribs"
 ```
@@ -34,3 +36,9 @@ model.get('foo.bar'); //"ribs"
 model.set('foo.deepFoo.deepBar', 'deepRibs');
 model.get('foo.deepFoo.deepBar'); //"deepRibs"
 ```
+### Bubble
+Если в опции методу `set` передать `{bubble: true}`, то произойдет триггер изменения всех атрибутов в цепочке:
+```js
+model.set('foo.bar', 'ribs');
+```
+`"change:foo.bar"` и `"change:foo"` будет произведен триггер этих события на модели.
