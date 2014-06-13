@@ -36,8 +36,8 @@ model.get('foo.bar'); //"ribs"
 model.set('foo.deepFoo.deepBar', 'deepRibs');
 model.get('foo.deepFoo.deepBar'); //"deepRibs"
 ```
-### Bubble
-Если в опции методу `set` передать `{bubble: true}`, то произойдет триггер изменения всех атрибутов в цепочке:
+### Propagation
+Если в опции методу `set` передать `{propagation: true}`, то произойдет триггер изменения всех атрибутов в цепочке:
 ```js
 model.set('foo.bar', 'ribs');
 ```
