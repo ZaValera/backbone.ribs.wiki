@@ -37,8 +37,7 @@ model.set('foo.deepFoo.deepBar', 'deepRibs');
 model.get('foo.deepFoo.deepBar'); //"deepRibs"
 ```
 ### Propagation
-You may pass `{propagation: true}` as an option to `set` method and will be triggered
-Если в опции методу `set` передать `{propagation: true}`, то произойдет триггер изменения всех атрибутов в цепочке:
+You may pass `{propagation: true}` as an option to `set` method. Fires a "change" event for all attributes in chain:
 ```js
 model.set('foo.bar', 'ribs');
 ```
