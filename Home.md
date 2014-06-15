@@ -4,4 +4,4 @@
 
 [Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters) (Ru: [Биндинги и Фильтры](/ZaValera/backbone.ribs/wiki/Биндинги-и-Фильтры))
 
-[Collection Binding](/ZaValera/backbone.ribs/wiki/Collection-Binding) (Ru: [Биндинг коллекции](/ZaValera/backbone.ribs/wiki/Биндинг-коллекции))
+[Binding Collection](/ZaValera/backbone.ribs/wiki/Collection-Binding) (Ru: [Биндинг коллекции](/ZaValera/backbone.ribs/wiki/Биндинг-коллекции))
