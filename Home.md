@@ -1,6 +1,6 @@
 [Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set) (Ru: [Get и Set вложенных атрибутов модели](/ZaValera/backbone.ribs/wiki/Get-и-Set-вложенных-атрибутов-модели))
 
-[Computeds](/ZaValera/backbone.ribs/wiki/Computeds) (Ru: [Вычисляемые поля](/ZaValera/backbone.ribs/wiki/Вычисляемые-поля))
+[Computed attributes](/ZaValera/backbone.ribs/wiki/Computed-attributes) (Ru: [Вычисляемые поля](/ZaValera/backbone.ribs/wiki/Вычисляемые-поля))
 
 [Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters) (Ru: [Биндинги и Фильтры](/ZaValera/backbone.ribs/wiki/Биндинги-и-Фильтры))
 
