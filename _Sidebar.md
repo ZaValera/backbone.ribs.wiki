@@ -2,7 +2,7 @@
 ## En
 **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)**
 
-**[Computeds](/ZaValera/backbone.ribs/wiki/Computeds)**
+**[Computed attributes](/ZaValera/backbone.ribs/wiki/Computed-attributes)**
 
 **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**
 
