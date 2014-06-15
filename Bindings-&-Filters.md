@@ -143,20 +143,20 @@ In this example, the `sum` filter receives two model attributes (`num1` and `num
 
 Filters are invoked in context of the current View.
 
-Каждое View может определить свой набор фильтров, но также существуют фильтры по умолчанию (их набор будет пополняться):
+Each View can define its own set of filters, but there are also the default filters (their set will be enlarged):
 
 #### not
 
 `'.bind-with-not-filter':'toggle:not(model.active)'`
 
-Инвертирует переданное ему значение аргумента модели.
+Inverts the value of the model argument passed to it.
 #### length
 
 `'.bind-with-length-filter':'text:length(model.checkedItems)'`
 
-Возвращает свойство `length`, если атрибут модели имеет его. В противном случае возвращает `0`.
+Returns `length` property, if the model attribute has it. Otherwise, it returns `0`.
 
-## Методы
+## Methods
 #### addBinding (selector, bindings)
 Метод `addBinding` позволяет добавлять биндинги по мере необходимости:
 ```js
