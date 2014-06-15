@@ -158,13 +158,13 @@ Returns `length` property, if the model attribute has it. Otherwise, it returns 
 
 ## Methods
 #### addBinding (selector, bindings)
-Метод `addBinding` позволяет добавлять биндинги по мере необходимости:
+`addBinding` method allows you to add bindings as needed:
 ```js
 bindingView.addBinding('.new-bind-text', 'text:model.foo');
 ```
-Первым аргументом передается селектор, вторым - строка биндинга.
+The first argument is selector, the second argument is binding string.
 #### preventBindings
-Механизм применения биндингов запускается после метода `initialize`. Для предотвращения автоматического применения биндингов можно вызвать метод `preventBindings` в теле метода `initialize`.
+The applying binding mechanism runs after `initialize` method. To prevent automatic applying bindings you can call `preventBindings` method in `initialize`.
 ```js
 Backbone.Ribs.View.extend({
     bindings: {
@@ -177,7 +177,7 @@ Backbone.Ribs.View.extend({
 });
 ```
 #### applyBindings
-Чтобы применить биндинги вручную (если до этого был вызван метод `preventBindings`), нужно вызвать метод `applyBindings`.
+To apply the bindings manually (if was called `preventBindings` method), should call `applyBindings` method.
 ```js
 Backbone.Ribs.View.extend({
     bindings: {
@@ -196,8 +196,8 @@ Backbone.Ribs.View.extend({
 ```
 #### removeBindings
 
-Этот метод удаляет все биндинги, примененные до этого.
+This method removes all bindings applied earlier.
 
 #### updateBindings
 
-Обновляет все биндинги актуальными данными. Полезен, если был `set` с `{silent: true}` или в DOM были добавлены новые элементы.
+Updates all bindings with actual data. Useful if `{silent: true}` was passed as an option to `set` method or new DOM elements have been added.
