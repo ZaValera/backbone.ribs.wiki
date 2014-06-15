@@ -38,11 +38,11 @@ var BindingView = Backbone.Ribs.View.extend({
         '.bind-enabled':'enabled:model.enabled',
         '.bind-checked':'checked:model.checkedItems',
         '.bind-mod':'mod:{bind-mod_:model.mods.status}',
-        '.bind-with-filter':'text:summ(model.num1,model.num2)'
+        '.bind-with-filter':'text:sum(model.num1,model.num2)'
     },
 
     filters: {
-        summ: function (a, b) {
+        sum: function (a, b) {
             return a + b;
         }
     },
@@ -129,19 +129,19 @@ Adds a `disabled` property to the element, if the value of the model attribute c
 #### mod (reed only)
 `'.bind-mod':'mod:{bind-mod_:model.mod}'`
 
-Добавляет элементу css-класс (модификатор), получаемый конкатенацией css-префикса и атрибута модели - `bind-mod_active`.
+Adds a css-class (modifier) to the element, obtained by concatenating css-prefix and the model attribute - `bind-mod_active`.
 
-Если необходимо использовать несколько модификаторов с одинаковым css-префиксом, следует использовать другую форму записи - массив хэшей:
+If you need to use multiple modifiers with the same css-prefix, you should use another form of writing - an array of hashes:
 
 `'.bind-mod':'mod:[{bind-mod_:model.mods.status},{bind-mod_:model.mods.color}]'`
-## Фильтры
-Фильтры - это функции, которые преобразуют атрибуты модели в нужную форму. В биндинге фильтры записываются в следующем виде:
+## Filters
+Filters are functions that convert model attributes in the required form. Filter must be written in the following form:
 
-`'.bind-with-filter':'text:summ(model.num1,model.num2)'`
+`'.bind-with-filter':'text:sum(model.num1,model.num2)'`
 
-В данном примере фильтр `summ` принимает два атрибута модели (`num1` и `num2`) и возвращает биндингу `text` их сумму.
+In this example, the `sum` filter receives two model attributes (`num1` and `num2`) and returns their sum to the `text` binding.
 
-Фильтры выполняются в контексте текущего View.
+Filters are invoked in context of the current View.
 
 Каждое View может определить свой набор фильтров, но также существуют фильтры по умолчанию (их набор будет пополняться):
 
