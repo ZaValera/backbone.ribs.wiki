@@ -19,11 +19,11 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 
 #### Notes:
 
-* Модели, используемые в биндингах, должны быть помещены в `this` до применения биндингов (о применении биндингов см. методы `preventBindings` и `applyBindings`).
+* Models used in bindings should be placed in `this` before applying bindings (see `preventBindings` and `applyBindings`).
 
-* Передавая в биндинги атрибуты модели, можно использовать любую глубину вложенности (см. **[Get и Set вложенных атрибутов модели](/ZaValera/backbone.ribs/wiki/Get-и-Set-вложенных-атрибутов-модели)**).
+* Passing the model attributes to the bindings, you can use any depth of nesting (see **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)**).
 
-## Пример кода
+## Example
 ```js
 var BindingView = Backbone.Ribs.View.extend({
     bindings: {
@@ -74,57 +74,57 @@ var BindingView = Backbone.Ribs.View.extend({
 
 var bindingView = new BindingView();
 ```
-## Типы биндингов
+## Bindings types
 #### toggle (reed only)
 `'el': 'toggle:model.visible'`
 
-Вызывает jQuery метод `toggle`, передавая ему значение атрибута модели.
+Uses the jQuery `toggle` method, passing in the value of the model attribute.
 #### text (reed only)
 `'.bind-text':'text:model.foo'`
 
-Вызывает jQuery метод `text`, передавая ему значение атрибута модели.
+Uses the jQuery `text` method, passing in the value of the model attribute.
 #### value (reed and  write)
 `'.bind-value':'value:model.bar'`
 
-Reed: Вызывает jQuery метод `value`, передавая ему значение атрибута модели.
+Reed: Uses the jQuery `value` method, passing in the value of the model attribute.
 
-Write: Вызывает метод `set` модели, передавая ему значение, полученное методом `value`.
+Write: Uses the model `set` method, passing it the value obtained by the `value` method.
 #### css (reed only)
 `'.bind-css':'css:{color:model.col,font-weight:model.weight}'`
 
-Связывает css-атрибуты элемента с атрибутами модели. Использует jQuery метод `css`.
+Binds the css-attributes of the element with the attributes of the model. Uses the jQuery `css` method.
 #### attr (reed only)
 `'.bind-attr':'attr:{data-type:model.type}'`
 
-Связывает атрибуты элемента с атрибутами модели. Использует jQuery метод `attr`.
+Binds the attributes of the element with the attributes of the model. Uses the jQuery `attr` method.
 #### classes (reed only)
 `'.bind-classes':'classes:{bind-classes_active:model.active}'`
 
-Вызывает jQuery метод `toggleClass`, передавая ему имя класса и значение атрибута модели.
+Uses the jQuery `toggleClass` method, passing in the class name and the value of the model attribute.
 #### html (reed only)
 `'.bind-html':'html:model.template'`
 
-Вызывает jQuery метод `html`, передавая ему значение атрибута модели.
+Uses the jQuery `html` method, passing in the value of the model attribute.
 #### disabled (reed only)
 `'.bind-disabled':'disabled:model.disabled'`
 
-Добавляет элементу атрибут `disabled`, если значение атрибута модели преобразуется в `true`.
+Adds a `disabled` property to the element, if the value of the model attribute can be converted to `true`.
 #### enabled (reed only)
 `'.bind-enabled':'enabled:model.enabled'`
 
-Добавляет элементу атрибут `disabled`, если значение атрибута модели преобразуется в `false`.
+Adds a `disabled` property to the element, if the value of the model attribute can be converted to `false`.
 #### checked (reed and  write)
 `'.bind-checked':'checked:model.checkedItems'`
 
-* Одиночный checkbox
+* Single checkbox
 
-    В этом случае атрибутом модели должна быть булева переменная. Тогда checkbox будет `checked`, если значение атрибута модели равно `true`.
-* Группа checkbox-ов
+    In this case, the model attribute must be boolean. Checkbox will become `checked`, if the value of the model attribute is equal `true`.
+* Group checkboxes
 
-    В этом случае атрибутом модели должен быть массив строк, а каждый checkbox должен иметь атрибут `value`. Тогда `checked` будут те checkbox-ы, `value` которых содержится в этом массиве.
+    In this case, the model attribute must be array of string, and each checkbox must have `value` property. Then `checked` will become those checkboxes, which `value` is contained in this array.
 * Radiobutton
 
-    В этом случае атрибутом модели должна быть строка, а каждый radiobutton должен иметь атрибут `value`. Тогда `checked` будет тот radiobutton, `value` которого равно этой строке.
+    In this case, the model attribute must be string, and each radiobutton must have `value` property. Then `checked` will become the radiobutton, which `value` is equal this string.
 
 #### mod (reed only)
 `'.bind-mod':'mod:{bind-mod_:model.mod}'`
