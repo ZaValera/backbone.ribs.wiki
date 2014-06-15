@@ -61,7 +61,6 @@ colView.applyCollection('.col-bind', col, ItemView, {
 ```
 `applyCollection` returns binding id, which can be used in the `renderCollection` method
 #### renderCollection ([bindId])
-This method updates the interface of the actual state of the collection. Useful if a collection were conducted manipulation `{silent: true}`.
-Этот метод обновляет интерфейс актуальным состоянием коллекции. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
+This method updates the interface of the actual state of the collection. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
 
-Одна и та же коллекция может быть использована в нескольких биндингах. Если методу передать `bindId`, то будет обновлен только конкретный биндинг.
+The same collection can be used in several bindings. If you pass `bindId` to `renderCollection` method, only specific binding will be updated.
