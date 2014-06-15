@@ -48,19 +48,20 @@ The root element of the newly created view will be added inside the element, whi
 
 ## Methods
 #### applyCollection (selector, collection, View, [data])
-Этот метод позволяет применить биндинг коллекции, когда это необходимо. Этот метод обладает рядом преимуществ, перед описанием биндинга в хэше `bindings`.
-* `selector` - селектор элемента, который будет наполнен экземплярами View
-* `collection` - имя коллекции, используемой в этом биндинге
-* `View` - имя конструктора, экземпляры которого будут созданы для каждой модели в коллекции
-* `data` - объект с данными, который будет передан в `initialize` каждому экземпляру View вместе с `model` и `collection`
+This method allows you to apply binding collection as needed. This method has several advantages, before describing binding in `bindings` hash.
+* `selector` - selector of element that will be filled with instances of View
+* `collection` - collection name used in this binding
+* `View` - name of the constructor which instances will be created for each model in this collection
+* `data` - object that will be passed to `initialize` method for each instance of View along with `model` and `collection`
 
 ```js
 colView.applyCollection('.col-bind', col, ItemView, {
     foo: 'bar'
 });
 ```
-`applyCollection` возвращает id биндина, который может быть использован в методе `renderCollection`
+`applyCollection` returns binding id, which can be used in the `renderCollection` method
 #### renderCollection ([bindId])
-Этот метод обновляет интерфейс актуальным состоянием коллекции. Полезен, если с коллекцией были проведены манипуляции с `{silent: true}`.
+This method updates the interface of the actual state of the collection. Useful if a collection were conducted manipulation `{silent: true}`.
+Этот метод обновляет интерфейс актуальным состоянием коллекции. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
 
 Одна и та же коллекция может быть использована в нескольких биндингах. Если методу передать `bindId`, то будет обновлен только конкретный биндинг.
