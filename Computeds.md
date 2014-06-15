@@ -78,18 +78,19 @@ compModel.addComputed('newComp', {
 });
 ```
 #### removeComputed (name)
-You can remove computed attribute in two ways.
+You can remove computed attribute in two ways:
 
-1. Call `removeComputed` passing in the name of the computed attribute:
+* Call `removeComputed` passing in the name of the computed attribute:  
 ```js
 compModel.removeComputed('fooBarComp');
 ```
-2. If computed attribute has a `set` method, you can pass `{unset: true}`:
+* If computed attribute has a `set` method, you can pass `{unset: true}`:
 ```js
 compModel.set('newComp', 200, {unset: true});
 ```
+
 ## Notes
 1. `set` method is optional.
-2. You can pass in arguments of any nesting to 'deps', such as `"foo.bar"`.
-3. You can pass in another computed attributes to 'deps'.
-4. If you pass in `{silent: true}` to `set` method, all attributes will be updated (native backbone attributes as well as computed attributes), which directly or indirectly (through other computed attributes) are depend on attribute which was modified. 'change' events will not be triggered.
+2. You can pass arguments of any nesting to 'deps', such as `"foo.bar"`.
+3. You can pass another computed attributes to 'deps'.
+4. If you pass `{silent: true}` to `set` method, all attributes will be updated (native backbone attributes as well as computed attributes), which directly or indirectly (through other computed attributes) are depend on attribute which was modified. 'change' events will not be triggered.
