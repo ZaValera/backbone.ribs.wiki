@@ -6,7 +6,7 @@
 
 **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**
 
-**[Collection Binding](/ZaValera/backbone.ribs/wiki/Collection-Binding)**
+**[Binding Collection](/ZaValera/backbone.ribs/wiki/Collection-Binding)**
 ## Ru
 **[Get и Set вложенных атрибутов модели](/ZaValera/backbone.ribs/wiki/Get-и-Set-вложенных-атрибутов-модели)**
 
