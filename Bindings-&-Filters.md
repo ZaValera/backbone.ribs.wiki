@@ -249,13 +249,25 @@ Filters are invoked in context of the current View.
 Each View can define its own set of filters, but there are also the default filters (their set will be enlarged):
 
 #### not
-
-`'.bind-with-not-filter':'toggle:not(model.active)'`
+```js
+'.bind-with-not-filter': {
+    toggle: {
+        filter: 'not',
+        data: 'model.active'
+    }
+}
+```
 
 Inverts the value of the model argument passed to it.
 #### length
-
-`'.bind-with-length-filter':'text:length(model.checkedItems)'`
+```js
+'.bind-with-length-filter': {
+    text: {
+        filter: 'length',
+        data: 'model.checkedItems'
+    }
+}
+```
 
 Returns `length` property, if the model attribute has it. Otherwise, it returns `0`.
 
