@@ -27,18 +27,54 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 ```js
 var BindingView = Backbone.Ribs.View.extend({
     bindings: {
-        'el': 'toggle:model.visible',
-        '.bind-text':'text:model.foo',
-        '.bind-value':'value:model.bar',
-        '.bind-css':'css:{color:model.col,font-weight:model.weight}',
-        '.bind-attr':'attr:{data-type:model.type}',
-        '.bind-classes':'classes:{bind-classes_active:model.active}',
-        '.bind-html':'html:model.template',
-        '.bind-disabled':'disabled:model.disabled',
-        '.bind-enabled':'enabled:model.enabled',
-        '.bind-checked':'checked:model.checkedItems',
-        '.bind-mod':'mod:{bind-mod_:model.mods.status}',
-        '.bind-with-filter':'text:sum(model.num1,model.num2)'
+        'el': {
+            toggle: 'model.visible'
+        },
+        '.bind-text': {
+            text: 'model.foo'
+        },
+        '.bind-value': {
+            value: 'model.bar'
+        },
+        '.bind-css': {
+            css: {
+                color: 'model.col',
+                'font-weight': 'model.weight'
+            }
+        },
+        '.bind-attr': {
+            attr: {
+                'data-type': 'model.type'
+            }
+        },
+        '.bind-classes': {
+            classes: {
+                'bind-classes_active': 'model.active'
+            }
+        },
+        '.bind-html': {
+            html: 'model.template'
+        },
+        '.bind-disabled': {
+            disabled: 'model.disabled'
+        },
+        '.bind-enabled': {
+            enabled: 'model.enabled'
+        },
+        '.bind-checked': {
+            checked: 'model.checkedItems'
+        },
+        '.bind-mod': {
+            mod: {
+                'bind-mod_': 'model.mods.status'
+            }
+        },
+        '.bind-with-filter': {
+            text: {
+                filter: 'summ',
+                data: ['model.num1', 'model.num2']
+            }
+        }
     },
 
     filters: {
@@ -76,45 +112,92 @@ var bindingView = new BindingView();
 ```
 ## Bindings types
 #### toggle (reed only)
-`'el': 'toggle:model.visible'`
+```js
+'el': {
+    toggle: 'model.visible'
+}
+```
 
 Uses the jQuery `toggle` method, passing in the value of the model attribute.
 #### text (reed only)
-`'.bind-text':'text:model.foo'`
+```js
+'.bind-text': {
+    text: 'model.foo'
+}
+```
 
 Uses the jQuery `text` method, passing in the value of the model attribute.
 #### value (reed and  write)
-`'.bind-value':'value:model.bar'`
+```js
+'.bind-value': {
+    value: 'model.bar'
+}
+```
 
 Reed: Uses the jQuery `value` method, passing in the value of the model attribute.
 
 Write: Uses the model `set` method, passing it the value obtained by the `value` method.
-#### css (reed only)
-`'.bind-css':'css:{color:model.col,font-weight:model.weight}'`
+#### css (reed only, multiple)
+```js
+'.bind-css': {
+    css: {
+        color: 'model.col',
+        'font-weight': 'model.weight'
+    }
+}
+```
 
 Binds the css-attributes of the element with the attributes of the model. Uses the jQuery `css` method.
-#### attr (reed only)
-`'.bind-attr':'attr:{data-type:model.type}'`
+#### attr (reed only, multiple)
+```js
+'.bind-attr': {
+    attr: {
+        'data-type': 'model.type'
+    }
+}
+```
 
 Binds the attributes of the element with the attributes of the model. Uses the jQuery `attr` method.
-#### classes (reed only)
-`'.bind-classes':'classes:{bind-classes_active:model.active}'`
+#### classes (reed only, multiple)
+```js
+'.bind-classes': {
+    classes: {
+        'bind-classes_active': 'model.active'
+    }
+}
+```
 
 Uses the jQuery `toggleClass` method, passing in the class name and the value of the model attribute.
 #### html (reed only)
-`'.bind-html':'html:model.template'`
+```js
+'.bind-html': {
+    html: 'model.template'
+}
+```
 
 Uses the jQuery `html` method, passing in the value of the model attribute.
 #### disabled (reed only)
-`'.bind-disabled':'disabled:model.disabled'`
+```js
+'.bind-disabled': {
+    disabled: 'model.disabled'
+}
+```
 
 Adds a `disabled` property to the element, if the value of the model attribute can be converted to `true`.
 #### enabled (reed only)
-`'.bind-enabled':'enabled:model.enabled'`
+```js
+'.bind-enabled': {
+    enabled: 'model.enabled'
+}
+```
 
 Adds a `disabled` property to the element, if the value of the model attribute can be converted to `false`.
 #### checked (reed and  write)
-`'.bind-checked':'checked:model.checkedItems'`
+```js
+'.bind-checked': {
+    checked: 'model.checkedItems'
+}
+```
 
 * Single checkbox
 
@@ -126,18 +209,38 @@ Adds a `disabled` property to the element, if the value of the model attribute c
 
     In this case, the model attribute must be string, and each radiobutton must have `value` property. Then `checked` will become the radiobutton, which `value` is equal this string.
 
-#### mod (reed only)
-`'.bind-mod':'mod:{bind-mod_:model.mod}'`
+#### mod (reed only, multiple)
+```js
+'.bind-mod': {
+    mod: {
+        'bind-mod_': 'model.mods.status'
+    }
+}
+```
 
 Adds a css-class (modifier) to the element, obtained by concatenating css-prefix and the model attribute - `bind-mod_active`.
 
 If you need to use multiple modifiers with the same css-prefix, you should use another form of writing - an array of hashes:
 
-`'.bind-mod':'mod:[{bind-mod_:model.mods.status},{bind-mod_:model.mods.color}]'`
+```js
+'.bind-mod': {
+    mod: [
+        {'bind-mod_': 'model.mods.status'},
+        {'bind-mod_':'model.mods.color'}
+    ]
+}
+```
 ## Filters
 Filters are functions that convert model attributes in the required form. Filter must be written in the following form:
 
-`'.bind-with-filter':'text:sum(model.num1,model.num2)'`
+```js
+'.bind-with-filter': {
+    text: {
+        filter: 'summ',
+        data: ['model.num1', 'model.num2']
+    }
+}
+```
 
 In this example, the `sum` filter receives two model attributes (`num1` and `num2`) and returns their sum to the `text` binding.
 
