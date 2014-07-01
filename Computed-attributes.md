@@ -19,7 +19,7 @@ var CompModel = Backbone.Ribs.Model.extend({
                 val = val.split('-');
 
                 return {
-                    bar:  parseInt(val[0]),
+                    bar: parseInt(val[0]),
                     foo: parseInt(val[1])
                 }
             }
@@ -48,7 +48,7 @@ Method `set` must return an hash whose keys are the attributes from which the co
 ```js
 ...
     return {
-        bar:  parseInt(val[0]),
+        bar: parseInt(val[0]),
         foo: parseInt(val[1])
     }
 ...
