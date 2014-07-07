@@ -13,7 +13,12 @@ var ItemView = Backbone.View.extend({
 var CollectionView = Backbone.Ribs.View.extend({
 
     bindings: {
-        'el': 'collection:{col:bindCol,view:ItemView}'
+        'el': {
+            collection: {
+                col: 'bindCol',
+                view: 'ItemView'
+            }
+        }
     },
 
     ItemView: ItemView,
@@ -27,7 +32,7 @@ var CollectionView = Backbone.Ribs.View.extend({
 var colView = new CollectionView();
 ```
 
-At first look at Binding `'el': 'collection:{col:bindCol,view:ItemView}'`:
+At first look at Binding:
 * `el` - selector of element that will be filled with instances of ItemView (see **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
 * `collection` - binding type (см. **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
 * `col` - binding attribute that should contain necessary collection
