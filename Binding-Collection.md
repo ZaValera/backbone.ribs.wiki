@@ -55,7 +55,7 @@ The root element of the newly created view will be added inside the element, whi
 #### applyCollection (selector, collection, View, [data])
 This method allows you to apply binding collection as needed. This method has several advantages, before describing binding in `bindings` hash.
 * `selector` - selector of element that will be filled with instances of View
-* `collection` - collection name used in this binding
+* `collection` - collection used in this binding
 * `View` - name of the constructor which instances will be created for each model in this collection
 * `data` - object that will be passed to `initialize` method for each instance of View along with `model` and `collection`
 
@@ -65,7 +65,10 @@ colView.applyCollection('.col-bind', col, ItemView, {
 });
 ```
 `applyCollection` returns binding id, which can be used in the `renderCollection` method
-#### renderCollection ([bindId])
+#### renderCollection (collection, [bindId])
+* `collection` - collection which was used in binding
+* `bindId` - binding id
+
 This method updates the interface of the actual state of the collection. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
 
 The same collection can be used in several bindings. If you pass `bindId` to `renderCollection` method, only specific binding will be updated.
