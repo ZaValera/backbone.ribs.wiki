@@ -74,6 +74,12 @@ var BindingView = Backbone.Ribs.View.extend({
                 filter: 'summ',
                 data: ['model.num1', 'model.num2']
             }
+        },
+        '.bind-with-events': {
+            value: {
+                events: 'keyup change',
+                data: 'model.eValue'
+            }
         }
     },
 
@@ -103,7 +109,8 @@ var BindingView = Backbone.Ribs.View.extend({
                 status: 'active'
             },
             num1: 15,
-            num2: 13
+            num2: 13,
+            eValue: 'fooBar'
         });
     }
 });
@@ -111,7 +118,7 @@ var BindingView = Backbone.Ribs.View.extend({
 var bindingView = new BindingView();
 ```
 ## Bindings types
-#### toggle (reed only)
+#### toggle (read only)
 ```js
 'el': {
     toggle: 'model.visible'
@@ -119,7 +126,7 @@ var bindingView = new BindingView();
 ```
 
 Uses the jQuery `toggle` method, passing in the value of the model attribute.
-#### text (reed only)
+#### text (read only)
 ```js
 '.bind-text': {
     text: 'model.foo'
@@ -127,17 +134,17 @@ Uses the jQuery `toggle` method, passing in the value of the model attribute.
 ```
 
 Uses the jQuery `text` method, passing in the value of the model attribute.
-#### value (reed and  write)
+#### value (read and write)
 ```js
 '.bind-value': {
     value: 'model.bar'
 }
 ```
 
-Reed: Uses the jQuery `value` method, passing in the value of the model attribute.
+Read: Uses the jQuery `value` method, passing in the value of the model attribute.
 
 Write: Uses the model `set` method, passing it the value obtained by the `value` method.
-#### css (reed only, multiple)
+#### css (read only, multiple)
 ```js
 '.bind-css': {
     css: {
@@ -148,7 +155,7 @@ Write: Uses the model `set` method, passing it the value obtained by the `value`
 ```
 
 Binds the css-attributes of the element with the attributes of the model. Uses the jQuery `css` method.
-#### attr (reed only, multiple)
+#### attr (read only, multiple)
 ```js
 '.bind-attr': {
     attr: {
@@ -158,7 +165,7 @@ Binds the css-attributes of the element with the attributes of the model. Uses t
 ```
 
 Binds the attributes of the element with the attributes of the model. Uses the jQuery `attr` method.
-#### classes (reed only, multiple)
+#### classes (read only, multiple)
 ```js
 '.bind-classes': {
     classes: {
@@ -168,7 +175,7 @@ Binds the attributes of the element with the attributes of the model. Uses the j
 ```
 
 Uses the jQuery `toggleClass` method, passing in the class name and the value of the model attribute.
-#### html (reed only)
+#### html (read only)
 ```js
 '.bind-html': {
     html: 'model.template'
@@ -176,7 +183,7 @@ Uses the jQuery `toggleClass` method, passing in the class name and the value of
 ```
 
 Uses the jQuery `html` method, passing in the value of the model attribute.
-#### disabled (reed only)
+#### disabled (read only)
 ```js
 '.bind-disabled': {
     disabled: 'model.disabled'
@@ -184,7 +191,7 @@ Uses the jQuery `html` method, passing in the value of the model attribute.
 ```
 
 Adds a `disabled` property to the element, if the value of the model attribute can be converted to `true`.
-#### enabled (reed only)
+#### enabled (read only)
 ```js
 '.bind-enabled': {
     enabled: 'model.enabled'
@@ -192,7 +199,7 @@ Adds a `disabled` property to the element, if the value of the model attribute c
 ```
 
 Adds a `disabled` property to the element, if the value of the model attribute can be converted to `false`.
-#### checked (reed and  write)
+#### checked (read and write)
 ```js
 '.bind-checked': {
     checked: 'model.checkedItems'
@@ -209,7 +216,7 @@ Adds a `disabled` property to the element, if the value of the model attribute c
 
     In this case, the model attribute must be string, and each radiobutton must have `value` property. Then `checked` will become the radiobutton, which `value` is equal this string.
 
-#### mod (reed only, multiple)
+#### mod (read only, multiple)
 ```js
 '.bind-mod': {
     mod: {
@@ -230,6 +237,19 @@ If you need to use multiple modifiers with the same css-prefix, you should use a
     ]
 }
 ```
+## Events
+You can pass events which will update read-write bindings:
+```js
+'.bind-with-events': {
+    value: {
+        events: 'keyup change',
+        data: 'model.eValue'
+    }
+}
+```
+`events` - string in which events are separated by a space.
+
+By default `events === 'change'`.
 ## Filters
 Filters are functions that convert model attributes in the required form. Filter must be written in the following form:
 
