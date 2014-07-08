@@ -53,6 +53,8 @@ The root element of the newly created view will be added inside the element, whi
 
 ## Methods
 #### applyCollection (selector, collection, View, [data])
+Returns binding id.
+
 This method allows you to apply binding collection as needed. This method has several advantages, before describing binding in `bindings` hash.
 * `selector` - selector of element that will be filled with instances of View
 * `collection` - collection used in this binding
@@ -64,7 +66,7 @@ colView.applyCollection('.col-bind', col, ItemView, {
     foo: 'bar'
 });
 ```
-`applyCollection` returns binding id, which can be used in the `renderCollection` method
+Binding id can be used in the `renderCollection` method.
 #### renderCollection (collection, [bindId])
 * `collection` - collection which was used in binding
 * `bindId` - binding id
