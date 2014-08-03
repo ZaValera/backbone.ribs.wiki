@@ -333,9 +333,32 @@ You can pass events which will update read-write bindings:
 
 By default `events === 'change'`.
 ## Filters
-Filters are functions that convert model attributes in the required form. Filter must be written in the following form:
+Filters are functions that convert model attributes in the required form.
+```js
+filters: {
+    summ: function (a, b) {
+        return a + b;
+    }
+}
+```
+Filters can be described in the object `filters`, either directly in the bindings.
+Filter must be written in the following form:
+```js
+//filter described in binding
+'.bind-with-filter': {
+    text: {
+        filter: function (a, b) {
+            return a + b;
+        },
+        data: ['model.num1', 'model.num2']
+    }
+}
+```
+
+or
 
 ```js
+//filter described in "filters"
 '.bind-with-filter': {
     text: {
         filter: 'summ',
