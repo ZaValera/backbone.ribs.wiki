@@ -2,11 +2,15 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 
 * `key` of binding is a selector. If you want to create a binding for the root element, as a selector should use `el`.
 
-* `value` of binding is a json-similar string.
+* `value` of binding is object of specific format.
 
 ***
 #### Example:
-`'.bind-text':'text:model.foo'`
+```js
+'.bind-text': {
+    text: 'model.foo'
+}
+```
 
 `.bind-text` - the selector DOM element
 
@@ -83,6 +87,30 @@ var BindingView = Backbone.Ribs.View.extend({
         }
     },
 
+    handlers = {
+        textCustom: function ($el, value) {
+            $el.text(value);
+        },
+
+        cssCustom: {
+            set: function ($el, value, key) {
+                $el.css(key, value);
+            },
+            multiple: true
+        },
+
+        valueCustom: {
+            set: function ($el, value) {
+                if ($el.val() !== value) {
+                    $el.val(value);
+                }
+            },
+            get: function ($el) {
+                return parseFloat($el.val());
+            }
+        },
+    },
+
     filters: {
         sum: function (a, b) {
             return a + b;
@@ -118,6 +146,11 @@ var BindingView = Backbone.Ribs.View.extend({
 var bindingView = new BindingView();
 ```
 ## Bindings types
+`read only` - bindings of this type change the DOM-element when the model attribute change.
+
+`read and  write` - bindings of this type create two-way binging between the models and the DOM elements.
+
+`multiple` - bindings of this type can bind multiple parameters simultaneously.
 #### toggle (read only)
 ```js
 'el': {
@@ -237,6 +270,55 @@ If you need to use multiple modifiers with the same css-prefix, you should use a
     ]
 }
 ```
+## Custom bindings types
+If you need, you can add your own types of bindings. They are described in the `handlers` object. Key - the name of a new binding type, value - the object of specific format or `set` function.
+
+```js
+handlers = {
+    textCustom: function ($el, value) {
+        $el.text(value);
+    },
+
+    cssCustom: {
+        set: function ($el, value, key) {
+            $el.css(key, value);
+        },
+        multiple: true
+    },
+
+    valueCustom: {
+        set: function ($el, value) {
+            if ($el.val() !== value) {
+                $el.val(value);
+            }
+        },
+        get: function ($el) {
+            return parseFloat($el.val());
+        }
+    },
+}
+```
+A new binding type can have three fields  - `get`, `set` and `multiple` flag.
+
+`get` - function is called when the DOM-element change. As an argument it receives a DOM-element `$el`. It should return the new value of model attribute.
+
+`set` - function is called when the model attribute change. As an arguments it receives a DOM-element `$el`, new value of model attribute `value` and the name of the linked parameter `key` in the case of multiple binding.
+
+`multiple` - a flag that indicates that the bindings of this type can bind multiple parameters simultaneously.
+
+If the description of the binding type enough `set` function, you can only pass it as a value of binding type. Just as in the case of `textCustom`.
+
+#### Example of multiple binding:
+```js
+'.bind-custom-css': {
+    cssCustom: {
+        color: 'model.col',
+        'font-weight': 'model.weight'
+    }
+}
+```
+In this example several model attributes are associated with several css-properties.
+
 ## Events
 You can pass events which will update read-write bindings:
 ```js
