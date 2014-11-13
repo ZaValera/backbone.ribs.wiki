@@ -356,11 +356,25 @@ By default `events === 'change'`.
 Filters are functions that convert model attributes in the required form.
 ```js
 filters: {
-    summ: function (a, b) {
+    multi: {
+        get: function (val) {
+            return val + '';
+        },
+        set: function (val) {
+            return parseInt(val, 10);
+        }
+    },
+    simple: function (a, b) {
         return a + b;
     }
 }
 ```
+
+The filter consists of the `set` and` get` functions.
+The `get` function takes the value of the model attribute and returns a value that will be passed to binding. The `set` function takes the value of the element (it depends on the type of binding), and returns the value that will be set to the model attribute.
+
+In most cases, only the `get` function is needed. In this case, the filter can be written in simplified form as filter `simple`.
+
 Filters can be described in the object `filters`, either directly in the bindings.
 Filter must be written in the following form:
 ```js
@@ -381,13 +395,13 @@ or
 //filter described in "filters"
 '.bind-with-filter': {
     text: {
-        filter: 'summ',
+        filter: 'simple',
         data: ['model.num1', 'model.num2']
     }
 }
 ```
 
-In this example, the `sum` filter receives two model attributes (`num1` and `num2`) and returns their sum to the `text` binding.
+In this example, the `simple` filter receives two model attributes (`num1` and `num2`) and returns their sum to the `text` binding.
 
 Filters are invoked in context of the current View.
 
