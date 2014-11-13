@@ -88,6 +88,10 @@ compModel.removeComputed('fooBarComp');
 ```js
 compModel.set('newComp', 200, {unset: true});
 ```
+#### removeComputeds
+Remove all computed attributes from model.
+#### toJSON ([options])
+If you pass `{computeds: true}` as an option, computed attributes will be included to JSON.
 
 ## Notes
 1. `set` method is optional.
