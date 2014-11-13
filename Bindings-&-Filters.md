@@ -456,7 +456,7 @@ bindingView.addBindings('.new-bind-text', {
 ```
 You can pass hash of bindings or you can pass selector as first argument and binding as second argument.
 
-#### preventBindings
+#### <a name="preventBindings"></a> preventBindings
 The applying binding mechanism runs after `initialize` method. To prevent automatic applying bindings you can call `preventBindings` method in `initialize`.
 ```js
 Backbone.Ribs.View.extend({
@@ -470,7 +470,7 @@ Backbone.Ribs.View.extend({
 });
 ```
 #### applyBindings
-To apply the bindings manually (if was called `preventBindings` method), should call `applyBindings` method.
+To apply the bindings manually (if was called [preventBindings](#preventBindings) method), should call `applyBindings` method.
 ```js
 Backbone.Ribs.View.extend({
     bindings: {
@@ -488,7 +488,7 @@ Backbone.Ribs.View.extend({
 });
 ```
 
-#### <a name="removebindings"></a> removeBindings ([selector, bindingName])
+#### <a name="removeBindings"></a> removeBindings ([selector, bindingName])
 This method removes all bindings applied earlier.
 ```js
 view.removeBindings(); //removing all bindings
@@ -513,10 +513,10 @@ view.removeBindings({
 #### updateBindings
 Updates bindings with actual data. Useful if `{silent: true}` was passed as an option to `set` method or new DOM elements have been added.
 
-Use of method is identical method [removeBindings](#removebindings).
+Use of method is identical method [removeBindings](#removeBindings).
 
 ## <a name="notes"></a> Notes
-1. It is not recommended to use `all` as name of binding type (see [removeBindings](#removebindings)).
+1. It is not recommended to use `all` as name of binding type (see [removeBindings](#removeBindings)).
 2. When removing [inDOM](#indom) binding element will be returned into DOM independent on the value of the model attribute.
 3. When you apply [inDOM](#indom) binding to the view root element, be careful. Depending on the value of the model attribute, the root element may be out of DOM. Therefore, recommended to use method [getEl](#getEl) for any manipulation of the element relative to DOM. In this case you are guaranteed to get the element at the DOM. If it is necessary to manipulate directly by the element itself, it is available as `view.$el`.
 3. If you add a new binding with the same selector and binding type, old binding will be removed at first.
