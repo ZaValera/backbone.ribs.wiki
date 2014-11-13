@@ -432,10 +432,10 @@ Returns `length` property, if the model attribute has it. Otherwise, it returns 
 
 ## Methods
 #### <a name="getEl"></a> getEl
-Returns a reference to the jQuery object of the root element of view. Use this method when binding [inDOM] (# indom) is applied to the root element. In this case, the method returns the element that location in DOM - the root element or dummy element.
+Returns a reference to the jQuery object of the root element of view. Use this method when binding [inDOM](#indom) is applied to the root element. In this case, the method returns the element that location in DOM - the root element or dummy element.
 
 #### appendTo (selector)
-Append root element to the end of passed element. Recommended when Binding [inDOM] (# indom) is applied to the root element.
+Append root element to the end of passed element. Recommended when Binding [inDOM](#indom) is applied to the root element.
 
 #### addBindings (bindings)
 `addBindings` method allows you to add bindings as needed:
@@ -487,10 +487,36 @@ Backbone.Ribs.View.extend({
     }
 });
 ```
-#### removeBindings
 
+#### <a name="removeBindings"></a> removeBindings ([selector, bindingName])
 This method removes all bindings applied earlier.
+```js
+view.removeBindings(); //removing all bindings
+```
+```js
+view.removeBindings('.bind'); //removing all bindings of '.bind' element
+```
+```js
+view.removeBindings('.bind', 'text'); //removing 'text' binding of '.bind' element
+```
+```js
+view.removeBindings('.bind', ['text', 'classes']); //removing 'text' and 'classes' bindings of '.bind' element
+```
+```js
+view.removeBindings({
+    '.bind': 'all',                   // removing all bindings of '.bind' element
+    '.class-bind': 'classes',         // removing 'classes' binding of '.class-bind' element
+    '.text-bind': ['classes', 'text'] // removing 'text' and 'classes' bindings of '.text-bind' element
+});
+```
 
 #### updateBindings
+Updates bindings with actual data. Useful if `{silent: true}` was passed as an option to `set` method or new DOM elements have been added.
 
-Updates all bindings with actual data. Useful if `{silent: true}` was passed as an option to `set` method or new DOM elements have been added.
+Use of method is identical method [removeBindings](#removeBindings).
+
+## <a name="notes"></a> Notes
+1. It is not recommended to use `all` as name of binding type (see [removeBindings](#removeBindings)).
+2. When removing [inDOM](#indom) binding element will be returned into DOM independent on the value of the model attribute.
+3. When you apply [inDOM](#indom) binding to the view root element, be careful. Depending on the value of the model attribute, the root element may be out of DOM. Therefore, recommended to use method [getEl](#getEl) for any manipulation of the element relative to DOM. In this case you are guaranteed to get the element at the DOM. If it is necessary to manipulate directly by the element itself, it is available as `view.$el`.
+3. If you add a new binding with the same selector and binding type, old binding will be removed at first.
