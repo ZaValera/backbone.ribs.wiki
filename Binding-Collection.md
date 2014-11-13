@@ -16,7 +16,10 @@ var CollectionView = Backbone.Ribs.View.extend({
         'el': {
             collection: {
                 col: 'bindCol',
-                view: 'ItemView'
+                view: 'ItemView',
+                data: {
+                    foo: 'bar'
+                }
             }
         }
     },
@@ -39,9 +42,10 @@ At first look at Binding:
 * `bindCol` - collection name used in this binding
 * `view` - binding attribute that should contain instance constructor
 * `ItemView` - name of the constructor which instances will be created for each model in this collection
+* `data` - object that will be passed to `initialize` method for each instance of View along with `model` and `collection`
 
 ## Operating procedure of binding
-Like all other bindings, it is applyed after the `initialize` method. Therefore, collection and instance constructor should be placed in `this` before applying binding.
+Like all other bindings, it is applyed after the `initialize` method. Therefore, collection and instance constructor `ItemView` should be placed in `this` before applying binding.
 
 During applying binding, for each model in the collection will be created its own instance of ItemView.
 The root element of the newly created view will be added inside the element, which selector was described in binding (in this example, `el` - root element of colView).
@@ -52,25 +56,16 @@ The root element of the newly created view will be added inside the element, whi
 * The order of the elements in the interface will match the order of the models in the collection. So any changes in the collection (sorting, adding or removing models) will be reflected in the interface.
 
 ## Methods
-#### applyCollection (selector, collection, View, [data])
-Returns binding id.
+#### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters#addbindings-bindings))
+This method allows you to apply binding collection as needed. In this case the `data` object can be filled of necessary data.
 
-This method allows you to apply binding collection as needed. This method has several advantages, before describing binding in `bindings` hash.
-* `selector` - selector of element that will be filled with instances of View
-* `collection` - collection used in this binding
-* `View` - name of the constructor which instances will be created for each model in this collection
-* `data` - object that will be passed to `initialize` method for each instance of View along with `model` and `collection`
-
-```js
-colView.applyCollection('.col-bind', col, ItemView, {
-    foo: 'bar'
-});
-```
-Binding id can be used in the `renderCollection` method.
-#### renderCollection (collection, [bindId])
+#### renderCollection (collection, [selector])
 * `collection` - collection which was used in binding
-* `bindId` - binding id
+* `selector` - element selector
 
 This method updates the interface of the actual state of the collection. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
 
-The same collection can be used in several bindings. If you pass `bindId` to `renderCollection` method, only specific binding will be updated.
+The same collection can be used in several bindings. If you pass `selector` to the `renderCollection` method, it will be updated only specific binding.
+
+#### getCollectionViews (selector)
+This method returns a hash of all `view`, created by binding collection for the item `selector`. The key of this hash is `cid` of model, which is associated with `view`.
