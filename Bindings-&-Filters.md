@@ -7,32 +7,13 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 ***
 #### Example:
 ```js
-'.bind-text': {
-    text: 'model.foo'
-}
-```
-
-`.bind-text` - the selector DOM element
-
-`text` - binding type
-
-`model` - the name of the model used in the binding
-
-`foo` - the name of the model attribute
-***
-
-#### Notes:
-
-* Models used in bindings should be placed in `this` before applying bindings (see [preventBindings](#preventBindings) and [applyBindings](#applyBindings)).
-
-* Passing the model attributes to the bindings, you can use any depth of nesting (see **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)**).
-
-## Example
-```js
 var BindingView = Backbone.Ribs.View.extend({
     bindings: {
         'el': {
             toggle: 'model.visible'
+        },
+        '.bind-dom': {
+            inDOM: 'model.isVisible'
         },
         '.bind-text': {
             text: 'model.foo'
@@ -112,7 +93,7 @@ var BindingView = Backbone.Ribs.View.extend({
     },
 
     filters: {
-        sum: function (a, b) {
+        summ: function (a, b) {
             return a + b;
         }
     },
@@ -122,6 +103,7 @@ var BindingView = Backbone.Ribs.View.extend({
 
         this.model = new Backbone.Ribs.Model({
             visible: true,
+            isVisible: false,
             foo: 'foo',
             bar: 123,
             col: 'red',
@@ -151,7 +133,7 @@ var bindingView = new BindingView();
 `read and  write` - bindings of this type create two-way binging between the models and the DOM elements.
 
 `multiple` - bindings of this type can bind multiple parameters simultaneously.
-#### toggle (read only)
+#### <a name="toggle"></a> toggle (read only)
 ```js
 'el': {
     toggle: 'model.visible'
@@ -159,6 +141,21 @@ var bindingView = new BindingView();
 ```
 
 Uses the jQuery `toggle` method, passing in the value of the model attribute.
+#### <a name="indom"></a> inDOM (read only)
+```js
+'.bind-dom': {
+    inDOM: 'model.isVisible'
+}
+```
+
+Detach the element from DOM, if the value of the model attribute can be converted to `false`.
+Instead the element the dummy element is inserted into the DOM:
+```html
+<div class="ribsDummy" style="display: none;"></div>
+```
+If binding applied to the root element `el`, then get a link to the item at the DOM, you can use `getEl` method (see [getEl](#getEl)).
+
+By its action this binding is very similar to [toggle](#toggle).This binding has a number of features (see [Notes](#notes)), so if you don't have a compelling reason to use it is recommended to use [toggle](#toggle).
 #### text (read only)
 ```js
 '.bind-text': {
