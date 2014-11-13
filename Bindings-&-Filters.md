@@ -431,12 +431,31 @@ Inverts the value of the model argument passed to it.
 Returns `length` property, if the model attribute has it. Otherwise, it returns `0`.
 
 ## Methods
-#### addBinding (selector, bindings)
-`addBinding` method allows you to add bindings as needed:
+#### <a name="getEl"></a> getEl
+Returns a reference to the jQuery object of the root element of view. Use this method when binding [inDOM] (# indom) is applied to the root element. In this case, the method returns the element that location in DOM - the root element or dummy element.
+
+#### appendTo (selector)
+Append root element to the end of passed element. Recommended when Binding [inDOM] (# indom) is applied to the root element.
+
+#### addBindings (bindings)
+`addBindings` method allows you to add bindings as needed:
 ```js
-bindingView.addBinding('.new-bind-text', 'text:model.foo');
+bindingView.addBindings({
+    'el': {
+        text: 'model.foo',
+        toggle: 'model.visible'
+    },
+    '.new-bind-text': {
+        text: 'model.foo'
+    }
+});
+
+bindingView.addBindings('.new-bind-text', {
+    text: 'model.foo'
+});
 ```
-The first argument is selector, the second argument is binding string.
+You can pass hash of bindings or you can pass selector as first argument and binding as second argument.
+
 #### preventBindings
 The applying binding mechanism runs after `initialize` method. To prevent automatic applying bindings you can call `preventBindings` method in `initialize`.
 ```js
