@@ -7,6 +7,29 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 ***
 #### Example:
 ```js
+'.bind-text': {
+    text: 'model.foo'
+}
+```
+
+`.bind-text` - the selector DOM element
+
+`text` - binding type
+
+`model` - the name of the model used in the binding
+
+`foo` - the name of the model attribute
+***
+
+#### Notes:
+
+* Models used in bindings should be placed in `this` before applying bindings (see [preventBindings](#preventBindings) and [applyBindings](#applyBindings)).
+
+* Passing the model attributes to the bindings, you can use any depth of nesting (see **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)**).
+
+***
+#### Example:
+```js
 var BindingView = Backbone.Ribs.View.extend({
     bindings: {
         'el': {
