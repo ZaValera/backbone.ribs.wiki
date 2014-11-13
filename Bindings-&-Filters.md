@@ -488,7 +488,7 @@ Backbone.Ribs.View.extend({
 });
 ```
 
-#### <a name="removeBindings"></a> removeBindings ([selector, bindingName])
+#### <a name="removebindings"></a> removeBindings ([selector, bindingName])
 This method removes all bindings applied earlier.
 ```js
 view.removeBindings(); //removing all bindings
@@ -513,10 +513,10 @@ view.removeBindings({
 #### updateBindings
 Updates bindings with actual data. Useful if `{silent: true}` was passed as an option to `set` method or new DOM elements have been added.
 
-Use of method is identical method [removeBindings](#removeBindings).
+Use of method is identical method [removeBindings](#removebindings).
 
 ## <a name="notes"></a> Notes
-1. It is not recommended to use `all` as name of binding type (see [removeBindings](#removeBindings)).
+1. It is not recommended to use `all` as name of binding type (see [removeBindings](#removebindings)).
 2. When removing [inDOM](#indom) binding element will be returned into DOM independent on the value of the model attribute.
 3. When you apply [inDOM](#indom) binding to the view root element, be careful. Depending on the value of the model attribute, the root element may be out of DOM. Therefore, recommended to use method [getEl](#getEl) for any manipulation of the element relative to DOM. In this case you are guaranteed to get the element at the DOM. If it is necessary to manipulate directly by the element itself, it is available as `view.$el`.
 3. If you add a new binding with the same selector and binding type, old binding will be removed at first.
