@@ -59,13 +59,13 @@ The root element of the newly created view will be added inside the element, whi
 #### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters#addbindings-bindings))
 This method allows you to apply binding collection as needed. In this case the `data` object can be filled of necessary data.
 
-#### renderCollection (collection, [selector])
+#### renderCollection ([collection, selector])
 * `collection` - collection which was used in binding
 * `selector` - element selector
 
 This method updates the interface of the actual state of the collection. Useful if the collection was changed with passing `{silent: true}` or `{sort: false}`.
 
-The same collection can be used in several bindings. If you pass `selector` to the `renderCollection` method, it will be updated only specific binding.
+The same collection can be used in several bindings. If you pass `collection` to the `renderCollection` method, it will be updated bindings only for this collection. If you pass `selector` to the `renderCollection` method, it will be updated only specific binding.
 
 #### getCollectionViews (selector)
 This method returns a hash of all `view`, created by binding collection for the item `selector`. The key of this hash is `cid` of model, which is associated with `view`.
