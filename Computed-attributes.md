@@ -62,20 +62,29 @@ compModel.get('bar'); //30
 compModel.get('foo'); //70
 ```
 ## Methods
-#### addComputed (name, computed)
+#### addComputeds (computeds)
 Add computed attribute to the model:
 ```js
-compModel.addComputed('newComp', {
-    deps: ['bar'],
-    get: function (bar) {
-        return bar * 10;
-    },
-    set: function (val) {
-        return {
-            bar: val / 10
-        };
-    }
+compModel.addComputeds('simpleComp', function () {
+    return 'simple';
 });
+
+compModel.addComputeds({
+    simpleComp: function () {
+        return 'simple';
+    },
+    newComp: {
+        deps: ['bar'],
+        get: function (bar) {
+            return bar * 10;
+        },
+        set: function (val) {
+            return {
+                bar: val / 10
+            };
+        }
+    }
+);
 ```
 #### removeComputed (name)
 You can remove computed attribute in two ways:
