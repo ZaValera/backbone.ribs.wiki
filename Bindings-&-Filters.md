@@ -88,6 +88,14 @@ var BindingView = Backbone.Ribs.View.extend({
                 events: 'keyup change',
                 data: 'model.eValue'
             }
+        },
+        '.bind-with-options': {
+            value: {
+                data: 'model.complex.foo',
+                options: {
+                    propagation: true
+                }
+            }
         }
     },
 
@@ -143,7 +151,11 @@ var BindingView = Backbone.Ribs.View.extend({
             },
             num1: 15,
             num2: 13,
-            eValue: 'fooBar'
+            eValue: 'fooBar',
+            complex: {
+                foo: 123,
+                bar: 321
+            }
         });
     }
 });
@@ -352,6 +364,19 @@ You can pass events which will update read-write bindings:
 `events` - string in which events are separated by a space.
 
 By default `events === 'change'`.
+
+## Options
+You can pass `options` to read-write bindings, which will be passed to the `set` method at changing model attribute:
+```js
+'.bind-with-options': {
+    value: {
+        data: 'model.complex.foo',
+        options: {
+            propagation: true
+        }
+    }
+}
+```
 ## Filters
 Filters are functions that convert model attributes in the required form.
 ```js
