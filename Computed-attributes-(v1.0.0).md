@@ -99,7 +99,7 @@ compModel.addComputeds({
     }
 });
 ```
-#### removeComputeds (name)
+#### removeComputeds (names)
 Remove computed attributes by passing their names:
 ```js
 compModel.removeComputeds('newSimpleComp'); //removing a single computed attribute
