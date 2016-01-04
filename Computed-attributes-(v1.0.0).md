@@ -43,7 +43,7 @@ var CompModel = Backbone.Ribs.Model.extend({
 var compModel = new CompModel();
 ```
 ### Get
-Computed attributes computed, when changed attributes on which they depend
+Computed attributes computed, when changed attributes on which they depend:
 ```js
 compModel.get('simpleComp'); //"10"
 compModel.get('singleComp'); //100
@@ -55,63 +55,63 @@ compModel.set('bar', 50);
 compModel.get('multiComp'); //"50-30"
 ```
 ### Set
-Method `set` must return an hash whose keys are the attributes from which the computed attribute depends.
+Method `set` must return values of attributes from which the computed attribute depends. If a computed attribute is dependent on single attribute (singleComp), the `set` method must return the single value. If a computed attribute depends on several attributes (multiComp), the set method must return an array of values in the same order that they were listed in `deps`.
 ```js
-...
-    return {
-        bar: parseInt(val[0]),
-        foo: parseInt(val[1])
-    }
-...
+compModel.set('multiComp', '30-70');
 ```
-```js
-compModel.set('fooBarComp', '30-70');
-```
-`"change:bar"`, `"change:foo"` и `"change:fooBarComp"` events will be triggered on the model.
+`"change:bar"`, `"change:foo"` and `"change:multiComp"` events will be triggered on the model.
 ```js
 compModel.get('bar'); //30
 compModel.get('foo'); //70
 ```
 ## Methods
+#### isComputed (name)
+Check whether the attribute is computed:
+```js
+compModel.isComputed('foo'); //false
+compModel.isComputed('simpleComp'); //true
+```
 #### addComputeds (computeds)
 Add computed attribute to the model:
 ```js
-compModel.addComputeds('simpleComp', function () {
-    return 'simple';
+compModel.addComputeds('newSimpleComp', {
+    deps: 'ribs',
+    get: function (ribs) {
+        return ribs + '';
+    }
 });
 
 compModel.addComputeds({
-    simpleComp: function () {
-        return 'simple';
-    },
-    newComp: {
-        deps: ['bar'],
+    newSingleComp: {
+        deps: 'bar',
         get: function (bar) {
             return bar * 10;
         },
         set: function (val) {
-            return {
-                bar: val / 10
-            };
+            return val / 10;
+        }
+    },
+    newMultiComp: {
+        deps: ['bar', 'foo'],
+        get: function (bar, foo) {
+            return bar + '-' + foo;
         }
     }
-);
+});
 ```
-#### removeComputed (name)
-You can remove computed attribute in two ways:
-
-* Call `removeComputed` passing in the name of the computed attribute:  
+#### removeComputeds (name)
+Remove computed attributes by passing their names:
 ```js
-compModel.removeComputed('fooBarComp');
+compModel.removeComputeds('newSimpleComp'); //removing a single computed attribute
+compModel.removeComputeds(['newSingleComp', 'newMultiComp']); //removing several computed attributes
+ompModel.removeComputeds(); //removing all computed attributes
 ```
-* If computed attribute has a `set` method, you can pass `{unset: true}`:
-```js
-compModel.set('newComp', 200, {unset: true});
-```
-#### removeComputeds
-Remove all computed attributes from model.
 #### toJSON ([options])
 If you pass `{computeds: true}` as an option, computed attributes will be included to JSON.
+
+If the computed attribute has a flag `toJSON: true`, this attribute will be included to JSON.
+
+If you pass `{computeds: true}` as an option, no one computed attribute will be included to JSON.
 
 ## Notes
 1. `set` method is optional.
