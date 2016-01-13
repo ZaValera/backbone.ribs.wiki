@@ -4,6 +4,6 @@
 
 [Computed attributes](/ZaValera/backbone.ribs/wiki/Computed-attributes) (Ru: [Вычисляемые поля](/ZaValera/backbone.ribs/wiki/Вычисляемые-поля))
 
-[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters) (Ru: [Биндинги и Фильтры](/ZaValera/backbone.ribs/wiki/Биндинги-и-Фильтры))
+[Bindings & Processors](/ZaValera/backbone.ribs/wiki/Bindings-&-Processors) (Ru: [Биндинги и Процессоры](/ZaValera/backbone.ribs/wiki/Биндинги-и-Процессоры))
 
 [Binding Collection](/ZaValera/backbone.ribs/wiki/Binding-Collection) (Ru: [Биндинг коллекции](/ZaValera/backbone.ribs/wiki/Биндинг-коллекции))
