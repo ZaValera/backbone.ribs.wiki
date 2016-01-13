@@ -1,3 +1,5 @@
+[Upgrading to v1.0.x](/ZaValera/backbone.ribs/wiki/Upgrading-to-v1.0.x) (Ru: [Обновление до v1.0.x](/ZaValera/backbone.ribs/wiki/Обновление-до-v1.0.x))
+
 [Installation](/ZaValera/backbone.ribs/wiki/Installation) (Ru: [Установка](/ZaValera/backbone.ribs/wiki/Установка))
 
 [Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set) (Ru: [Get и Set вложенных атрибутов модели](/ZaValera/backbone.ribs/wiki/Get-и-Set-вложенных-атрибутов-модели))
