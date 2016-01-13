@@ -36,8 +36,8 @@ var colView = new CollectionView();
 ```
 
 At first look at Binding:
-* `el` - selector of element that will be filled with instances of ItemView (see **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
-* `collection` - binding type (см. **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
+* `el` - selector of element that will be filled with instances of ItemView (see **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters-(v0.5.x))**)
+* `collection` - binding type (см. **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters-(v0.5.x))**)
 * `col` - binding attribute that should contain necessary collection
 * `bindCol` - collection name used in this binding
 * `view` - binding attribute that should contain instance constructor
@@ -56,7 +56,7 @@ The root element of the newly created view will be added inside the element, whi
 * The order of the elements in the interface will match the order of the models in the collection. So any changes in the collection (sorting, adding or removing models) will be reflected in the interface.
 
 ## Methods
-#### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters#addbindings-bindings))
+#### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters-(v0.5.x)#addbindings-bindings))
 This method allows you to apply binding collection as needed. In this case the `data` object can be filled of necessary data.
 
 #### renderCollection ([collection, selector])
