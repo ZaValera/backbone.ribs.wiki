@@ -25,7 +25,7 @@ Bindings allow you to set a one-way or two-way binging between the models and th
 
 * Models used in bindings should be placed in `this` before applying bindings (see [preventBindings](#preventBindings) and [applyBindings](#applyBindings)).
 
-* Passing the model attributes to the bindings, you can use any depth of nesting (see **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set)**).
+* Passing the model attributes to the bindings, you can use any depth of nesting (see **[Deep Get & Set](/ZaValera/backbone.ribs/wiki/Deep-Get-&-Set-(v0.5.x))**).
 
 ***
 #### Example:
