@@ -36,8 +36,8 @@ var colView = new CollectionView();
 ```
 
 At first look at Binding:
-* `el` - selector of element that will be filled with instances of ItemView (see **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
-* `collection` - binding type (см. **[Bindings & Filters](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters)**)
+* `el` - selector of element that will be filled with instances of ItemView (see **[Bindings & Processors](/ZaValera/backbone.ribs/wiki/Bindings-&-Processors)**)
+* `collection` - binding type (см. **[Bindings & Processors](/ZaValera/backbone.ribs/wiki/Bindings-&-Processors)**)
 * `col` - binding attribute that should contain necessary collection
 * `bindCol` - collection name used in this binding
 * `view` - binding attribute that should contain instance constructor
@@ -72,7 +72,7 @@ collection.add([{a: 7}, {a: 8}], {
 ```
 
 ## Methods
-#### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Filters#addbindings-bindings))
+#### addBindings (bindings) (see [addBindings](/ZaValera/backbone.ribs/wiki/Bindings-&-Processors#addbindings-bindings))
 This method allows you to apply binding collection as needed. In this case the `data` object can be filled of necessary data.
 
 #### renderCollection ([collection, selector])
